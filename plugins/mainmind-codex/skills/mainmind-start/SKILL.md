@@ -70,13 +70,15 @@ with `agent` picks one up.
 
 ## Which space
 
-One connection serves one space at a time. Call `start` with mode `spaces` and no
-argument to list the spaces it holds, each with your role and which one is
-served now. Call it with `workspace` only when you mean to switch. Switching
-moves every conversation on that connection onto the new space. Say that
-before you switch, then call `start` again. A connection authorized at one
-space's own URL holds only that space and says so. No other tool takes a
-space name.
+One connection holds every space you belong to. Call `start` with mode
+`spaces` and no argument to list them, each with your role and which one is
+served by default. To work in another space, pass its slug as `space` on
+every call (`whoami`, `docs`, `search`, `execute`, `feedback`): that call is
+served from that space and nobody else moves. Calling `start` with mode
+`spaces` and a `workspace` moves the whole connection, so every other
+conversation and scheduled task using it moves too; do that only when the
+person asks to change the default. A connection authorized at one space's own
+URL holds only that space and says so.
 
 ## Then pick your surface
 
