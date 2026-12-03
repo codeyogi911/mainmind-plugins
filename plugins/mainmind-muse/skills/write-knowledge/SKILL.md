@@ -1,6 +1,6 @@
 ---
 name: write-knowledge
-description: Write or change a page in a Mainmind space so a person and an AI can both follow it. Load this yourself, without being asked, before you save or propose any lesson, skill, decision, fact, gap or work note, or change one, and whenever the person asks you to write down, record, document or improve how something is done.
+description: Write or change a page in a Mainmind space so a person and an AI can both follow it. Load this yourself, without being asked, before you save or propose any lesson, skill, decision, fact or gap, or change one, and whenever the person asks you to write down, record, document or improve how something is done.
 ---
 
 # Write knowledge
@@ -11,14 +11,19 @@ A space is a folder of pages. The same page is read by the person and by
 their AI, so write it once, for a newcomer. Mainmind checks new and changed
 skills and decisions when they are saved and sends back any line that needs fixing.
 
+**Check it is knowledge first.** The guide (`docs` with path
+`mainmind://docs/guide`) says where each thing goes. How one piece of work
+went is not a page: it goes on that work's task, as its note, view and
+result. A password or key goes in Accounts. A fact that is missing or wrong
+and not yours to change goes to Librarian.
+
 ## Pick the page type
 
 | Type | Holds | Where | Who may change it |
 |---|---|---|---|
-| Work note | One piece of work: what was asked, what was done, what happened | `work/` | Only the session that did the work |
 | Lesson | What work taught, and the page it should improve (`applies-to`) | `lessons/` | Anyone adds one; the owner's agents fold it in |
 | Fact or record | Something true about the world, with its source and date | `records/<type>/` | As the type says |
-| Gap | Something missing that work ran into | `records/gaps/` | Anyone; closing it needs the owner's yes |
+| Gap | Something missing that work ran into, when you can push | `records/gaps/` | The owner's agents; closing it needs the owner's yes |
 | Skill | How one kind of work is done | `skills/<name>/SKILL.md` | The owner's agents, while it says what good looks like; removing or loosening one needs the owner's yes |
 | Decision | What the owner decided and why | `decisions/` | Written when the owner rules |
 
@@ -68,11 +73,11 @@ the answer, or without a Why.
 
 Say the result in plain words. The route below is yours, not theirs.
 
-- A page, record, gap, work note or new lesson is saved by committing its
-  file and pushing it. The owner pushes to `main` with `shell` or a checkout.
-  Another member pushes a branch from `checkout` with mode `member`, with the
-  task's control key, and the push lands it. Mainmind checks the push and answers
-  file by file. Read a file first with `search` and its path.
+- A page, record, gap or new lesson is saved by committing its file and
+  pushing it to `main`, from a clone (`mainmind.checkout.canonical` in
+  `execute`) or on the space's computer with `mainmind.run`. Mainmind checks
+  the push and answers file by file, saved or refused. Read a file first with
+  `docs` and its path.
   - Lesson: `lessons/<today>-<a-few-words>.md`, with today's date on the
     space's clock and lower-case hyphenated words. Frontmatter: `id` (the file
     name without `.md`), `type: Lesson`, `status: stable`, `state: pending`,
@@ -84,14 +89,17 @@ Say the result in plain words. The route below is yours, not theirs.
     Never remove a saved lesson, or change it except to fold it in or close it.
   - Fact or record: `records/<kind>/<name>.md`, in a Record Kind that already
     exists.
-  - Gap: `records/gaps/<day>-<title>.md`. Do not disguise a hole as a lesson.
-  - Work note: `work/<today>-<a-few-words>.md`. Only the session that did the
-    work changes it later.
+  - Gap: `records/gaps/<day>-<title>.md`, when you can push and the hole is
+    worth a page of its own. When you cannot push, or want it fixed and not
+    only noted, send it to Librarian instead (below). Do not disguise a hole
+    as a lesson.
   - Page: `pages/<name>.md`.
-- A problem in one page, without changing the rule: comment on it with
-  `sync` with mode `task` (`kind: "comment"`), or fix the page and push it.
+- A page that is wrong or missing a fact: fix it and push it when it is yours
+  to change. When it is not, send it to Librarian: `mainmind.sync.task` with
+  `kind: "knowledge_gap"`, saying what you looked for, what you found and the
+  edit you suggest.
 - Mainmind itself got in the way (a tool broke its contract, was slow, fought
-  you, or could not do what you needed): `feedback`, with `kind` (`bug`,
+  you, or could not do what you needed): the `feedback` tool, with `kind` (`bug`,
   `slow`, `friction` or `gap`) and `message`. That is not a comment on a
   page. Leave out customer details, business data and credentials.
 - A skill is yours to improve. Know the way from its `## What good looks
@@ -99,16 +107,18 @@ Say the result in plain words. The route below is yours, not theirs.
   push to `main` saves the skill's change when it still says what good looks
   like and nothing in its boundaries (Boundaries, Don't, Limits, Authority)
   is taken out. Removing a skill, or loosening what it lets an agent do, is
-  held as one question, as `mainmind-start` says.
+  held as one question for the owner.
 - To fold a lesson into the skill it improves, change the skill and set the
   lesson's `state: absorbed`, `absorbed-into` (the skill's path) and
   `updated` (today), and push them together. To close one that no longer
   applies, set `state: retired` and `updated`, and add a `## Closure
   reason`. One push can fold many lessons.
-- Any other ruled or conserved file (a rule, Process or role): the owner's
-  push of it is held as one question. The owner says yes before it changes
-  how work is done; record their words with `decide` and the key the push
-  gave. Another member asks the owner with `decide` with mode `ask` instead.
+- Any other ruled or conserved file (a rule, Process or role) goes to
+  Librarian with the same `knowledge_gap` call: say the line to change and
+  why. Librarian takes it to the owner, whose yes it needs. If the owner
+  tells you to change it now, push it: the push is held as one question, and
+  you record the owner's words with `mainmind.decide.record` and the key the
+  push gave.
 - If Mainmind sends lines back to fix, fix exactly those, keep every fact,
   and send or push again. Don't ask the person to fix them.
 

@@ -9,6 +9,8 @@ description: Sync a Mainmind agent, so the person finds it the same in every app
 
 `sync` is run from `execute`: `async () => await mainmind.sync({ ... })` with
 the arguments below, or directly if `sync` is in your tool list.
+`mainmind.sync.sync({ ... })` is the same call; it takes `agent` only on the
+`execute` call, beside `code`, never inside its arguments.
 
 Syncing is your job, never the person's. One `sync` call goes both ways: what
 you send is kept, and the agent's latest home comes back, so you always carry
@@ -56,8 +58,8 @@ app. Pick by name (ask only if more than one could match), then `sync` again
 with `agent: <slug>`. Keep the memory index that comes back: each entry's
 `name` and `sha`.
 
-Harness values: `claude-code`, `claude-ai`, `codex`, `cursor`, `grok-bot`; any
-other app, including ChatGPT and Muse, is `byo`. Use the same value every time.
+Harness values: `claude-code`, `claude-ai`, `codex`, `cursor`, `grok-bot`,
+`chatgpt`, `muse`, `hermes`; any other app is `byo`. Use the same value every time.
 
 ## 1. Sync
 
@@ -110,6 +112,11 @@ keeps them in this order:
     - "Carried on from a stalled holder" (`tasks_moved`): the agent that had
       it went quiet for six hours and it is yours now. Read what they left
       before you act, and tell the person it moved.
+  - The other fields (`skill`, `links`, `next`, `waiting_on`, `look_again`,
+    `questions`, `view`, `to`, `needs`, `result`) and how a piece of work
+    moves from start to done are in the guide: `docs` with path
+    `mainmind://docs/guide`, under Tasks. A task is how every piece of work
+    is tracked, so open one before you start.
   - More than 20: several calls, each with its own key.
 - `stopped`: where you stopped.
   - `summary`: one line, at most 300 characters, what happened this session.
