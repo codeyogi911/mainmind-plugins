@@ -29,11 +29,10 @@ https://mainmind.app/mcp
 
 The Mainmind connection is an OAuth 2.1 server, so connecting means completing a browser
 authorization. Meta documents nothing about what its connector screen
-supports, so treat that step as unverified until you have done it once. It
-should ask which space to connect, because that URL names none. If the
-connection is only ever meant to reach one, use the complete form,
-`https://mainmind.app/mcp/<space>`, which fixes it before authorization
-begins.
+supports, so treat that step as unverified until you have done it once.
+`https://mainmind.app/mcp` is the one Mainmind address: the connection holds
+every space you belong to, and a call names `space` or `channel` when it
+needs to.
 
 Meta does not review connectors added this way — you are trusting the service
 directly, which here means trusting Mainmind. Nothing in this repository

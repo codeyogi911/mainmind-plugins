@@ -52,10 +52,9 @@ credentials stay on Mainmind's server and are never returned to the assistant.
 The space's own command-line tools are not served to this surface at
 all — the projection carries Markdown and nothing else.
 
-A connection that names no space asks which one to connect at
-authorization time, and it serves one at a time. A connection made to
-`https://mainmind.app/mcp/<space>` is fixed to that space before
-authorization begins.
+`https://mainmind.app/mcp` is the one Mainmind address. The connection
+holds every space its person belongs to and serves one at a time; a call
+can name `space` for itself.
 
 **Legal.** The connector — this repository — is MIT licensed and public at
 https://github.com/codeyogi911/mainmind-plugins. The service is Mainmind's,

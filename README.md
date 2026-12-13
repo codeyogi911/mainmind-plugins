@@ -30,11 +30,9 @@ setup contracts, recovery steps and separate delivery boundaries.
 | **Grok Bot** | Shared skills are available as source material. Custom Mainmind installation, authentication and receiving support remain unverified; follow its own current host documentation, not Grok Build setup. |
 | **Muse** | [`plugins/mainmind-muse`](plugins/mainmind-muse): connector and directory dossier; actual authentication and skill activation remain unverified |
 
-The canonical connection URL names no space, so authorization asks which
-one to connect — that is what lets one published file serve everybody. Configuring by
-hand instead? Prefer the complete per-space URL,
-`https://mainmind.app/mcp/<space>`, which fixes the space before
-authorization begins.
+`https://mainmind.app/mcp` is the one Mainmind address. One connection holds
+every space you belong to; a call names `space` or `channel` when it needs to,
+so one published file serves everybody.
 
 The connector is one entry, `https://mainmind.app/mcp`. You sign in with
 your email in the browser. No secret is pasted into the plugin or into chat.
