@@ -319,7 +319,7 @@ for (const junk of [".DS_Store", "Thumbs.db", "desktop.ini", "__MACOSX"]) {
 // became mainmind-start when the server's startup tool became `start`. A stale
 // copy under an old name would load beside the new one and teach the old words.
 for (const retired of ["save-my-agent", "bring-back-my-agent", "move-my-agent-in", "keep-my-agent-up-to-date",
-  "mainmind-boot"]) {
+  "mainmind-boot", "write-knowledge"]) {
   for (const base of ["skills", ".agents/skills", "plugins/mainmind-mount/skills",
     "plugins/mainmind-grok/skills", "plugins/mainmind-muse/skills", "plugins/mainmind-codex/skills",
     "tools/openai-skills"]) {
