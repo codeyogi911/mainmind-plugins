@@ -8,7 +8,10 @@ description: Runs the knowledge loop in a Mainmind space, the one way every agen
 **Talk to the person in plain words. Never name tools, files, folders, IDs or settings.**
 
 Mainmind keeps this skill, the same in every space. Each space edits its own
-skills under it freely; this page is how all of them are kept.
+skills under it freely; this page is how all of them are kept. A space never
+changes the loop itself: a push that does is refused. When the loop gets
+something wrong, send it with `mainmind.feedback.send` and Mainmind fixes it
+for every space.
 
 ## What good looks like
 
