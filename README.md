@@ -54,10 +54,9 @@ Nine skills, in `skills/`:
   put a change to a ruled file to the owner in chat as one question, from the held push.
 - **`morning-brief`** — a start-of-day digest built entirely from reads through the Mainmind connection:
   what needs you, what is in motion, what landed.
-- **`knowledge-loop`** — the one way an agent writes, places, fixes, merges and
-  retires a space's knowledge: domains as galaxies, skills as stars, one home
-  per fact, and a miss that fixes the skill in the same sitting. The same text
-  Mainmind serves every space as its built-in skill.
+- **`improvement-loop`** — how a space gets better at its own work: what it
+  knows, the tools it uses and how its agents decide. A short pointer to the
+  one guide Mainmind serves every space, so no copy here can go stale.
 - **`make-an-agent`** — "make me an agent that…": three plain questions, then
   a registered agent with proposed instructions, limits and schedule, shown as
   one summary card.
@@ -143,7 +142,7 @@ skills/                          canonical — edit here, only here
   continue-with-my-agent/SKILL.md
   sync/SKILL.md
   continue-everywhere/SKILL.md
-  knowledge-loop/SKILL.md
+  improvement-loop/SKILL.md
   connections-and-secrets/SKILL.md
 plugins/
   mainmind/                      Claude            .claude-plugin/plugin.json + .mcp.json (connection only)
