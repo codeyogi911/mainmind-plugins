@@ -1,7 +1,7 @@
 interface:
-  display_name: "Run the knowledge loop"
-  short_description: "Keep your space’s knowledge in one clean place"
-  default_prompt: "Write this down in my space and tidy what it repeats."
+  display_name: "Improve my space"
+  short_description: "Better knowledge, tools and decisions, one loop"
+  default_prompt: "Check how my space is doing and fix the one thing that would help most."
 policy:
   products: [CHAT, CODEX]
   allow_implicit_invocation: true

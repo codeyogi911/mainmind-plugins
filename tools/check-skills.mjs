@@ -20,6 +20,9 @@ const retired = new RegExp("`(" + RETIRED_TOOLS.join("|") + ")`", "g");
 function retiredNames(text, path) {
   for (const [, name] of text.matchAll(retired)) problems.push(`${relative(root, path)}: names the removed tool ${name}`);
 }
+// Mainmind serves the one guide to improving a space. The skill here points to
+// it and stays short, so a second guide cannot grow in a published copy.
+const POINTER_WORDS = 200;
 let checked = 0;
 const problems = [];
 function walk(directory) {
@@ -29,6 +32,10 @@ function walk(directory) {
     else if (entry.isFile() && entry.name === "SKILL.md") {
       checked += 1;
       retiredNames(readFileSync(path, "utf8"), path);
+      const body = readFileSync(path, "utf8").replace(/^---\n[\s\S]*?\n---\n/, "");
+      if (basename(dirname(path)) === "improvement-loop" && (body.split(/\s+/).filter(Boolean).length > POINTER_WORDS || !body.includes("mainmind://docs/improvement-loop"))) {
+        problems.push(`${relative(root, path)}: must stay a pointer of ${POINTER_WORDS} words to mainmind://docs/improvement-loop`);
+      }
       for (const problem of validateSkillFrontmatter(readFileSync(path, "utf8"), basename(dirname(path)))) {
         problems.push(`${relative(root, path)}: ${problem}`);
       }
