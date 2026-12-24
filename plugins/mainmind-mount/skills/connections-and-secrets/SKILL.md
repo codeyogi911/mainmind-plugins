@@ -13,17 +13,19 @@ them to paste the values here.
 
 Only a Founder or co-founder may ask for a seal, replace a sealed login, save
 Zoho Expense, or retry a saved sign-in. A teammate is refused. Say so in one
-line and stop. Do not try a second route that would carry the secret.
+line and stop. Another route would still carry the secret.
 
 ## See what is already connected
 
-Call `call_provider` with mode `connections`. It returns aliases, kinds and
+In `execute`, run `await mainmind.providers.connections({})`. It returns aliases, kinds and
 `credential_generation`. It does not return values. A pending connection is
-listed as pending. Use the alias it returns. Do not invent one.
+listed as pending. To query an active account, use its returned identifier in
+`await mainmind.call(provider, method, path)` with a relative path. Mainmind
+adds the saved credentials. Do not request a permit or pass a mode.
 
 ## Add an account
 
-Call `call_provider` with mode `install` and `alias` (kebab-case), `profile`
+In `execute`, call `mainmind.providers.install` with `alias` (kebab-case), `profile`
 (`schema` `mainmind.connection-profile/v1`, `id`, `driver`, and the origin
 fields that driver requires) and `request_seal_link` true. Send no
 `credential`.
@@ -42,7 +44,7 @@ here does it.
 
 ## Retry a saved sign-in
 
-Call `call_provider` with mode `retry` and `alias` only, and only once for the values
+In `execute`, call `mainmind.providers.retry({ alias })` only once for the values
 now stored. It sends no new password and returns no token. A 401 or 403 locks
 the account until the values change. Shiprocket locks after repeated bad
 logins, so do not call it again until those values have been replaced.

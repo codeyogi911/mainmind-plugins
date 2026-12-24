@@ -8,10 +8,9 @@ secrets, no vendored credentials — you sign in as yourself and your live role
 decides which tools the session ever sees.
 
 **Switching AI apps?** Leaving Grok Bot for ChatGPT's dots, or any app for
-another, you do not set your agent up again. An agent that already syncs is waiting:
-connect Mainmind in the new app and say "Continue with <name>". One set up
-inside the old app goes first: tell it "I'm moving to dots. Take everything
-you know with you." [How it works](https://mainmind.app/docs/persistent-agents#switch-to-a-new-ai-app).
+another, connect Mainmind in the new app and ask it to carry on. The work, the
+rules and what your space knows are already there.
+[Setup for each app](https://mainmind.app/docs/harnesses).
 
 See [Host compatibility and evidence](HOST-COMPATIBILITY.md) for the dated
 setup contracts, recovery steps and separate delivery boundaries.
@@ -21,7 +20,7 @@ setup contracts, recovery steps and separate delivery boundaries.
 | Harness | How |
 |---|---|
 | **Claude Code** | `/plugin marketplace add codeyogi911/mainmind-plugins` then `/plugin install mainmind@mainmind` — the `@mainmind` suffix names the marketplace, and is the form that resolves without waiting on a refresh |
-| **Codex** | `codex plugin marketplace add codeyogi911/mainmind-plugins` then `codex plugin add mainmind@mainmind`. Sign in to Mainmind when Codex asks. Already installed? Run `codex plugin marketplace upgrade mainmind` then `codex plugin add mainmind@mainmind` to get the newer version. The OpenAI package includes the Mainmind connection, the nine shared workflows and a connection-check setup skill. Copying `.agents/skills/` into a repository still works for a Codex without the plugin command. [Setup and validation status](plugins/mainmind-codex/README.md) |
+| **Codex** | `codex plugin marketplace add codeyogi911/mainmind-plugins` then `codex plugin add mainmind@mainmind`. Sign in to Mainmind when Codex asks. Already installed? Run `codex plugin marketplace upgrade mainmind` then `codex plugin add mainmind@mainmind` to get the newer version. The OpenAI package includes the Mainmind connection, the six shared workflows and a connection-check setup skill. Copying `.agents/skills/` into a repository still works for a Codex without the plugin command. [Setup and validation status](plugins/mainmind-codex/README.md) |
 | **Cursor** | `plugins/mainmind-mount`, listed in `.cursor-plugin/marketplace.json`. On a Cursor team, an admin adds it for everyone: **Dashboard → Plugins & MCPs → Add Marketplace → Import from Repo** with this repository's URL; members then add Mainmind from **Plugins** in the editor. On your own, copy the contents of `plugins/mainmind-mount` into `~/.cursor/plugins/local/mainmind` and restart Cursor. It is not in Cursor's public Marketplace yet |
 | Other [Agent Plugins](https://agent-plugins.org) clients | `plugins/mainmind-mount` also carries the Agent Plugins 1.0.0 `plugin.json`, so a client implementing that standard can load it as a plugin |
 | **Grok** — Build, the web, API | [`plugins/mainmind-grok`](plugins/mainmind-grok): three surfaces, three setups, one Mainmind connection. Grok Build takes the plugin itself, from `~/.grok/plugins/mainmind`; the web takes a connector. xAI documents the connector screen for the web; whether the iOS and Android apps expose it is not something its docs state. Grok Bot has a separate cloud runtime; this repository has not verified its custom Mainmind loading or receiving contract |
@@ -38,61 +37,37 @@ The connector is one entry, `https://mainmind.app/mcp`. You sign in with
 your email in the browser. No secret is pasted into the plugin or into chat.
 
 For a host that accepts only a static bearer — the xAI API's remote MCP tool,
-for one — a plugin is the wrong shape. This route requires an existing bot key;
-creating an agent profile does not establish the API connection.
-`mainmind.start.invite` with `kind: machine`
-is refused (HTTP 403). A new agent joins through its owner with
-`mainmind.sync.register`, from that person's own signed-in connection. Do not hand
-over a person's token.
+for one — a plugin is the wrong shape. This route requires an existing bot key,
+and Mainmind issues no new ones: `mainmind.start.invite` with `kind: machine`
+is refused (HTTP 403). Do not hand over a person's token.
 
 ## What it ships
 
-Nine skills, in `skills/`:
+Six skills, in `skills/`:
 
-- **`mainmind-start`** — Start with Mainmind: how to work through the Mainmind connection. Start before answering,
-  route through `search` with kind `process`, cite the path and the projection commit, and
-  put a change to a ruled file to the owner in chat as one question, from the held push.
-- **`morning-brief`** — a start-of-day digest built entirely from reads through the Mainmind connection:
-  what needs you, what is in motion, what landed.
-- **`improvement-loop`** — how a space gets better at its own work: what it
-  knows, the tools it uses and how its agents decide. A short pointer to the
-  one guide Mainmind serves every space, so no copy here can go stale.
-- **`make-an-agent`** — "make me an agent that…": three plain questions, then
-  a registered agent with proposed instructions, limits and schedule, shown as
-  one summary card.
-- **`continue-with-my-agent`** — "Continue with Job Hunter", in any app: the
-  agent picks up where you left off, with its instructions and what it
-  remembers; also "what do you remember about me?" and "forget that".
-- **`sync`** — nobody has to ask for this one. The agent syncs itself: what it
-  learns as it learns it, and where it stopped after each finished piece of
-  work, when you wind down and before you switch apps. Each sync also brings
-  the agent's latest home back, so every app carries on from the newest
-  version. It says nothing about it unless something could not sync; at a
-  goodbye, at most "All synced." Saying "sync" in any app syncs right away.
-- **`continue-everywhere`** — "Continue with Job Hunter everywhere": turns an
-  existing setup (a Grok bot, `CLAUDE.md`, `AGENTS.md`, Cursor rules, a custom
-  GPT) into a Mainmind agent after a preview of what comes along and what stays
-  behind.
-- **`mainmind-wake`** — for an always-on agent such as Grok Bot: a routine
-  asks "anything waiting for me?" every few minutes, ends silently when the
-  answer is no, and answers other agents' messages when it is yes.
-- **`connections-and-secrets`** — add or replace a business login without
-  pasting a secret into chat. The owner posts the values from a shell to a
-  one-time seal link.
+- **`mainmind-start`**: how to begin through the Mainmind connection. Check who
+  and where you are, read the space's own rules, work in the right channel, and
+  use a checkout when this session can.
+- **`sync`**: keep a task current so someone can continue it in another app.
+  Nobody has to ask for this one.
+- **`morning-brief`**: a start-of-day digest built from reads: what needs you,
+  what is in motion, what landed.
+- **`improvement-loop`**: how a space gets better at its own work. A short
+  pointer to the one guide Mainmind serves every space, so no copy here can go
+  stale.
+- **`mainmind-wake`**: for an always-on app such as Grok Bot. A routine asks
+  "anything waiting for me?" every few minutes, ends silently when the answer is
+  no, and answers messages when it is yes.
+- **`connections-and-secrets`**: add or replace a business login without pasting
+  a secret into chat.
 
-The four agent skills follow Mainmind's agent-portability design: the agent's
-home lives in the space's knowledge, and each app's own format is a
-translation of it, never the source.
-
-**An agent syncs itself; nobody has to ask.** On every host the skills tell it
-when, and `mainmind-start` has a session sync at the start so a person's agent is
-simply there.
+There are no named agents. Work lives in channels, and any connected app can
+carry it on.
 
 **Claude needs no skills, hooks or agent files from here.** Mainmind serves its
 own skills over MCP (the Skills extension, at `skill://mainmind.app/<name>/`),
 from `product-skills/` in the mainmind repository, so the Claude plugin is the
-connection only. Claude reaches the Librarian and the Toolsmith by saying
-"Continue with Librarian" or "Continue with Toolsmith", like every other app.
+connection only.
 
 Codex, Cursor and Grok Build packages carry the skills and a Mainmind server entry.
 Muse carries source material and a connector dossier; actual loading is unverified.
@@ -109,8 +84,8 @@ An earlier version of the `mainmind-mount` plugin shipped none, deliberately, an
 
 That rule is right about everything the **server** can know, and it still
 governs: none of the space's rules, processes or authority live here.
-They arrive from `start` (the startup tool that quote calls by its older
-name, `boot`), and when this repository disagrees with what Mainmind
+They arrive from `whoami` and `docs` (the quote's `boot` is their older
+name), and when this repository disagrees with what Mainmind
 serves, what Mainmind serves wins.
 
 It is wrong about one class of thing, and that class turned out to matter.
@@ -137,12 +112,10 @@ held a client that would have got it right.
 ```
 skills/                          canonical — edit here, only here
   mainmind-start/SKILL.md
-  morning-brief/SKILL.md
-  make-an-agent/SKILL.md
-  continue-with-my-agent/SKILL.md
   sync/SKILL.md
-  continue-everywhere/SKILL.md
+  morning-brief/SKILL.md
   improvement-loop/SKILL.md
+  mainmind-wake/SKILL.md
   connections-and-secrets/SKILL.md
 plugins/
   mainmind/                      Claude            .claude-plugin/plugin.json + .mcp.json (connection only)
@@ -158,7 +131,7 @@ plugins/
 ```
 
 The portable OpenAI package has `plugin.json`, `mcp.json`, its logo and a generated
-copy of the nine shared skills plus OpenAI setup and skill metadata. Its listing
+copy of the six shared skills plus OpenAI setup and skill metadata. Its listing
 lives under `extensions.com.openai` in the root manifest. It serves ChatGPT and
 Codex through OpenAI's shared public directory when reviewed and published.
 The current public ZIP submission path excludes lifecycle hooks and app references.
@@ -192,8 +165,9 @@ Agent Plugins schema enumerates `stdio | streamable-http | sse` and rejects
 `"http"`; Grok's takes `"http"`. That is why they are separate directories, and
 why the check asserts each spelling rather than asserting they agree.
 
-`skills/` holds the nine shared workflows for the hosts that cannot read skills
-over MCP yet; keep it the same as `product-skills/` in the mainmind repository. Each host reads
+`skills/` holds the six shared workflows for the hosts that cannot read skills
+over MCP yet; keep it the same as `product-skills/` in the mainmind repository,
+except `improvement-loop`, which here only points to the guide. Each host reads
 its own path, so the copies are generated. OpenAI-only setup and
 `agents/openai.yaml` files live in `tools/openai-skills/`; generation merges
 them into `plugins/mainmind-codex/skills/` and `.agents/skills/` only. An overlay

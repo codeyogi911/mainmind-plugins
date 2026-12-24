@@ -44,18 +44,17 @@ Ask the connected session to call `whoami`. A healthy tool list is not
 success; a verified identity and a named space are.
 
 Inspect the tools actually enabled in this session. If shell, filesystem or
-Git access is absent, use only the exposed Mainmind connection: `search`
-(with a path to read one document) and granted `call_provider`, without a checkout. The
+Git access is absent, use only the exposed Mainmind connection: `docs`
+to read, and `execute` for everything else, without a checkout. The
 skills in [`skills/`](./skills) say so, and an agent on this surface should say
 plainly that it is working only through the Mainmind connection, so nobody reads a partial answer as a complete
 one. In particular the space's own command-line tools, under `tools/`,
 are invisible from here — not absent.
 
-An agent syncs itself here with no one asking: the `sync` skill has it sync
-what it learns and where it stopped after each finished piece of work, when
-the person winds down and before they switch apps, silently unless something
-could not sync. Saying "sync" syncs right away. To pick it up in any other app,
-the person says "Continue with <Name>". These are portable skill files; their activation in Muse remains unverified.
+Work is kept here with no one asking: the `sync` skill keeps
+the task current as the work moves and before the person switches apps,
+silently unless something could not be saved. Saying "sync" saves right away. In
+any other app, the person asks to carry on and the same task is found. These are portable skill files; their activation in Muse remains unverified.
 The hooks belong to Claude Code.
 
 ## Getting listed

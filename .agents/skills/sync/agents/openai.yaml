@@ -1,7 +1,7 @@
 interface:
-  display_name: "Sync your agent"
-  short_description: "Keep your agent’s work up to date"
-  default_prompt: "Sync my agent."
+  display_name: "Sync your work"
+  short_description: "Keep your work up to date"
+  default_prompt: "Sync my work."
 policy:
   products: [CHAT, CODEX]
   allow_implicit_invocation: true

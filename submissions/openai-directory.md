@@ -17,8 +17,8 @@ is not evidence that OpenAI has reviewed or published a directory version.
   Native local hook support is a different distribution/trust path.
 
 The optional onboarding skill checks `whoami` through the existing connection
-and stops after the identity/space result and a next step. It does not enroll
-agents, start work, clone repositories, change settings or create subscriptions.
+and stops after the identity/space result and a next step. It does not
+start work, clone repositories, change settings or create subscriptions.
 
 ## Acceptance record
 
@@ -26,7 +26,7 @@ The manifest contains five positive and three negative review scenarios.
 These are expected behaviors, **not completed test results**. Before submitting:
 
 - [ ] Use an authorized demo account with sample data, an accessible sample
-  travel policy, sample work and a standing agent named Review Helper.
+  travel policy, and a sample supplier order task.
 - [ ] Run each case in ChatGPT and Codex; record the installed package version,
   tool selection, result and any writes. Check mobile behavior and fallbacks.
 - [ ] Test setup activation, missing/expired connection and ambiguous identity.

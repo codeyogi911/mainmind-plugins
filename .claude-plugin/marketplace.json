@@ -14,7 +14,7 @@
       "displayName": "Mainmind",
       "category": "business",
       "source": "./plugins/mainmind",
-      "description": "Move freely between AIs: your agents travel with you, your knowledge gets better with every task, and your passwords stay safe. Continue with any agent where you left off, ask what your space knows, and put a decision to its owner as one question. You sign in as yourself, and the plugin holds no passwords or keys.",
+      "description": "Move freely between AIs: your agents travel with you, your knowledge gets better with every task, and your passwords stay safe. Carry on where you left off, ask what your space knows, and put a decision to its owner as one question. You sign in as yourself, and the plugin holds no passwords or keys.",
       "author": {
         "name": "Shashwat Jain"
       },
@@ -22,7 +22,6 @@
       "license": "MIT",
       "keywords": [
         "mainmind",
-        "operating-agent",
         "business",
         "mcp",
         "governance"

@@ -3,8 +3,8 @@
 [Host compatibility and evidence](https://github.com/codeyogi911/mainmind-plugins/blob/main/HOST-COMPATIBILITY.md) covers the
 current setup, reconnect and delivery limits (checked 20 October 2026).
 
-Move freely between AIs. Mainmind keeps your agents, your knowledge and the
-work in progress in one space, so you can start a task in Claude or Codex and
+Move freely between AIs. Mainmind keeps your knowledge and the work in
+progress in one space, so you can start a task in Claude or Codex and
 carry on through another supported Mainmind connection.
 
 This folder targets Cursor and clients implementing Agent Plugins 1.0.0.
@@ -13,11 +13,8 @@ installation, authentication or receiving contract.
 
 ## What you can do with it
 
-- **Continue with an agent where you left off.** Say "Continue with Job Hunter"
-  and the agent picks up with its instructions, what it remembers and what it
-  was working on.
-- **Make an agent.** Say "make me an agent that…", answer three plain
-  questions, and see one summary of what it will do before it is saved.
+- **Carry on where you left off.** Say "carry on with the supplier order" in
+  any app and it finds the work, what was decided and the next step.
 - **Ask what your space knows.** Answers come from your own processes, records
   and decisions, and say where they came from.
 - **Get a morning brief.** Ask "what needs me today?"
@@ -38,7 +35,7 @@ https://mainmind.app.
 
 ## What it contains
 
-- **Nine skills** that teach the agent how to work with a Mainmind space.
+- **Six skills** that teach the agent how to work with a Mainmind space.
 - **One connection**, `https://mainmind.app/mcp`, the Mainmind service itself.
 
 ## Your data

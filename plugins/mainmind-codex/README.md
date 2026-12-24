@@ -3,7 +3,7 @@
 [Host compatibility and evidence](https://github.com/codeyogi911/mainmind-plugins/blob/main/HOST-COMPATIBILITY.md) covers the
 current setup, reconnect and delivery limits (checked 20 October 2026).
 
-Continue with your agents and the work they remember, wherever you use AI.
+Carry on with your work, and what your space knows, wherever you use AI.
 
 In Codex, install `mainmind@mainmind` from the Mainmind marketplace and sign in
 to your Mainmind space.
@@ -24,12 +24,12 @@ with your AI app's name and the message you saw. Leave out private account
 details. Setup keeps your existing connection and does not start work.
 
 Once the connection is checked, ask “what's in my space?”, or say
-“Continue with Job Hunter” to pick up with an agent.
+“carry on with the supplier order” to pick up earlier work.
 
-This portable package includes the nine shared Mainmind workflows, a
+This portable package includes the six shared Mainmind workflows, a
 read-only setup skill, and the Mainmind connection at `https://mainmind.app/mcp`.
 The skills teach ChatGPT and Codex how to use your space's knowledge and keep
-agent work in sync. You sign in through the app; the plugin carries no passwords
+work in sync. You sign in through the app; the plugin carries no passwords
 or keys. What you can read and do depends on your existing access.
 
 OpenAI's public directory distributes plugins to both ChatGPT and Codex.

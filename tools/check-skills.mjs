@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { SKILL_ROOTS, validateSkillFrontmatter } from "./skill-frontmatter.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-// Tools Mainmind removed. A call to one only gets a sentence back saying what
+// Tools, methods and pages Mainmind removed. A call to one only gets a sentence back saying what
 // to use instead, so a skill that still names one sends the agent the long way
 // round. Matched in backticks. note, why and agent_home are left out: sync
 // still takes a task's note and answers with agent_home, and "why" names a section.
@@ -14,11 +14,12 @@ const RETIRED_TOOLS = [
   "find_process", "read_node", "list_nodes", "explain_node", "page_history", "what_changed", "what_points_here",
   "keep_page", "deposit_record", "deposit_gap", "deposit_work_note", "deposit_lesson",
   "list_notes", "retract_note", "harvest_notes", "under_strain", "space_health",
+  "register_agent", "adopt_agent", "sync.register", "sync.adopt", "AUTHORITY.md",
   "move_files_to_storage", "save_source_file", "source_file_status",
 ];
-const retired = new RegExp("`(" + RETIRED_TOOLS.join("|") + ")`", "g");
+const retired = new RegExp("`(?:mainmind\\.)?(" + RETIRED_TOOLS.map((name) => name.replaceAll(".", "\\.")).join("|") + ")`", "g");
 function retiredNames(text, path) {
-  for (const [, name] of text.matchAll(retired)) problems.push(`${relative(root, path)}: names the removed tool ${name}`);
+  for (const [, name] of text.matchAll(retired)) problems.push(`${relative(root, path)}: names ${name}, which Mainmind removed`);
 }
 // Mainmind serves the one guide to improving a space. The skill here points to
 // it and stays short, so a second guide cannot grow in a published copy.
