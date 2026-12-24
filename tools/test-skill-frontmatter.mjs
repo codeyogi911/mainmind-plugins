@@ -11,14 +11,6 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const skill = (metadata, body = "# Harmless test\n") => `---\n${metadata}\n---\n\n${body}`;
 const metadata = (description, name = "test-skill") => `name: ${name}\ndescription: ${description}`;
 let cases = 0;
-for (const name of ["continue-everywhere", "continue-with-my-agent"]) {
-  const before = readFileSync(join(root, "tools/fixtures/skill-frontmatter", `${name}-before.md`), "utf8");
-  assert.ok(validateSkillFrontmatter(before, name).some((error) => error.includes("angle bracket")), `${name} before must fail`);
-  const after = readFileSync(join(root, "skills", name, "SKILL.md"), "utf8");
-  assert.deepEqual(validateSkillFrontmatter(after, name), [], `${name} after must pass`);
-  cases += 2;
-}
-
 for (const [label, frontmatter, expected] of [
   ["opening angle bracket", metadata('"Move <name"'), "angle bracket"],
   ["closing angle bracket", metadata('"Move name>"'), "angle bracket"],
@@ -89,10 +81,10 @@ try {
   for (const file of ["sync-skills.mjs", "skill-frontmatter.mjs", "openai-skill-metadata.mjs", "check-skills.mjs"]) {
     copyFileSync(join(root, "tools", file), join(sandbox, "tools", file));
   }
-  const name = "continue-with-my-agent";
+  const name = "sync";
   const source = join(sandbox, "skills", name, "SKILL.md");
   mkdirSync(dirname(source), { recursive: true });
-  writeFileSync(source, readFileSync(join(root, "tools/fixtures/skill-frontmatter", `${name}-before.md`)));
+  writeFileSync(source, skill(metadata('"Continue with <name>"', name)));
   const run = (script, ...args) => spawnSync(process.execPath, [join(sandbox, "tools", script), ...args], { encoding: "utf8" });
   const invalid = run("sync-skills.mjs");
   assert.equal(invalid.status, 1);

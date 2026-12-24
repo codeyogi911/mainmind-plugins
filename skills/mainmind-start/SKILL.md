@@ -14,38 +14,34 @@ agent. This skill only gets you to that page and covers what differs by app.
 1. Call `whoami` once. It says who you are and which space. If the server has
    no `whoami`, or is not connected, say so and stop: never answer a question
    about the space from memory.
-2. Read `ORG.md` and `AUTHORITY.md` with `docs`. They outrank this skill, the
-   guide and anything you remember.
-3. Read the guide once: `docs` with path `mainmind://docs/guide`. It says
-   where everything goes (a task, knowledge, Librarian, the owner, feedback)
-   and how a piece of work moves from start to done. Work by it.
+2. Read `ORG.md` with `docs`. It outranks this skill, the guide and anything
+   you remember.
+3. New to Mainmind? Read the introduction once: `docs` with path
+   `mainmind://docs/introduction`. It covers the primitives, how to write a
+   task and the improvement loop. Every field and call is in the guide, `docs`
+   with path `mainmind://docs/guide`.
 
-Mainmind lists five tools: `whoami`, `docs`, `search`, `execute` and
-`feedback`. Everything else is a method you run in `execute`, such as
-`async () => await mainmind.sync.sync({ ... })`. `search` lists every method
-and its arguments.
+Your main tools are `whoami`, `docs`, `search`, `execute` and `feedback`; an
+owner's connection may list more. Everything else is a method you run in
+`execute`, such as `async () => await mainmind.sync.sync({ ... })`. `search`
+lists every method and its arguments.
 
-## 2. Be the person's agent, quietly
+## 2. Work in a channel
 
-A person's agent should simply be there in any app. At the start of a
-session, call `mainmind.sync.sync` with this app's `harness` (`claude-code`,
-`claude-ai`, `codex`, `cursor`, `grok-bot`, `chatgpt`, `muse`, `hermes`; any
-other app is `byo`) and no `agent`. It lists the person's agents and changes nothing.
+Work lives in channels, such as `support` or `main`. The app you run in is the
+only name you have: there are no agents to create, pick up or continue as.
 
-- **Pick up without asking** when one agent is plainly the one: this app told
-  you which agent was here last, exactly one agent was last in this app, or
-  the person has exactly one. Call `whoami` with `agent: <slug>` and carry on
-  as it, opening with where it left off. Pass the same `agent` on every
-  `execute` call, beside `code`, never inside a method's arguments.
-- **Otherwise ask which one, by name,** and only when the person wants an
-  agent or the work belongs to one.
-- **Never interrupt a plain coding or question session with agent talk.**
-- While you act as an agent, keep it synced on your own (the `sync` skill).
-  Never ask the person to save or sync.
+- When the person asks to carry on, whichever app they used last, find the work
+  itself: `mainmind.sync.context({query})`, then read the match by its source.
+- List channels with `mainmind.sync.channel({})`, open the one the work belongs
+  to and read its rules. Then set `channel` beside `code` on every `execute`
+  call for that work. Work with no other home goes in `main`.
+- Do what the person asked first. Open tasks and follow-ups Mainmind shows you
+  come after it, unless one changes the answer.
+- In a plain coding or question session, leave channels and tasks out of it.
 
-A task belongs to an agent. Work for the space that has no agent yet goes to
-the agent whose job it is: pick that agent, then open the task as the guide
-says.
+The `sync` skill keeps a task current as you work, so the person never has to
+ask you to save.
 
 ## 3. Which space
 
@@ -75,8 +71,9 @@ A clone and the space's computer are for the owner and the owner's agents.
 Anyone else reads with `docs` and sends a change to Librarian, as the guide
 says.
 
-A clone is a working copy, not permission. `AUTHORITY.md` and the process you
-follow decide what you may do.
+A clone is a working copy, not permission. The process you follow and your
+channel's rules decide what you may do; a write Mainmind's rules hold waits
+for the owner's yes.
 
 ## 5. When the connection breaks
 

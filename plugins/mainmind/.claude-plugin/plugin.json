@@ -1,8 +1,8 @@
 {
   "name": "mainmind",
   "displayName": "Mainmind",
-  "description": "Connect Mainmind to Claude: your agents travel with you, your knowledge gets better with every task, and your passwords stay safe. Mainmind's skills come over the connection itself. You sign in as yourself, and the plugin holds no passwords or keys.",
-  "version": "0.25.0",
+  "description": "Connect Mainmind to Claude: your work travels with you, your knowledge gets better with every task, and your passwords stay safe. Mainmind's skills come over the connection itself. You sign in as yourself, and the plugin holds no passwords or keys.",
+  "version": "0.26.0",
   "author": {
     "name": "Shashwat Jain",
     "url": "https://mainmind.app"
@@ -18,7 +18,6 @@
   "termsOfServiceUrl": "https://mainmind.app/terms",
   "keywords": [
     "mainmind",
-    "operating-agent",
     "mcp",
     "business",
     "governance"

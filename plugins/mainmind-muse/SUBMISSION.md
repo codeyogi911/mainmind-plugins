@@ -9,8 +9,8 @@ bottom before sending it.
 
 ## 1. Describe your product
 
-**What it is.** Mainmind lets a person move freely between AIs: their agents
-sync and travel with them, their space's knowledge gets better with every task,
+**What it is.** Mainmind lets a person move freely between AIs: their work
+travels with them, their space's knowledge gets better with every task,
 and their passwords stay safe: the assistant uses accounts through Mainmind. A space can hold a company, a job hunt, research or
 anything else: its processes, records, decisions, lessons and the jobs on its
 team, plus the work in progress right now. The assistant reads the space's own
@@ -37,9 +37,8 @@ serves knowledge and records work. It does not act on anything by itself.
 **Functional.** The connector is a remote MCP server over streamable HTTP at
 `https://mainmind.app/mcp`, reachable on the public internet. It advertises its
 tools on connection; a reviewer can exercise the whole read surface end to end
-with `start` (the space's entry documents and the projection commit; with
-mode `whoami`, identity and freshness only) and `search`, which finds, lists and
-reads documents (a path reads one). Those calls are read-only and need no saved work to demonstrate.
+with `whoami` (identity, space and freshness) and `docs`, which finds, lists
+and reads documents (a path reads one). Those calls are read-only and need no saved work to demonstrate.
 
 Reads are safe to repeat. Writes are separately governed: they require the live
 role to allow them, and a provider write takes an `operation_key`, so a retry

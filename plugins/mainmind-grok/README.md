@@ -93,11 +93,10 @@ When this Build session has permitted shell, filesystem and Git tools, it
 can use a checkout. Inspect the actual tools; the connection alone cannot
 establish those local capabilities. See the repository README for why.
 
-An agent syncs itself here with no one asking: the `sync` skill has it sync
-what it learns and where it stopped after each finished piece of work, when
-the person winds down and before they switch apps, silently unless something
-could not sync. Saying "sync" syncs right away. To pick it up in any other app,
-the person says "Continue with <Name>". Grok gets the skills only; the hooks are
+Work is kept here with no one asking: the `sync` skill keeps
+the task current as the work moves and before the person switches apps,
+silently unless something could not be saved. Saying "sync" saves right away. In
+any other app, the person asks to carry on and the same task is found. Grok gets the skills only; the hooks are
 Claude Code's.
 
 ## A bot you build on the xAI API
@@ -109,13 +108,11 @@ value: xAI writes the `Authorization` header itself, so a value beginning
 so a plugin is the wrong shape for it and no file here applies.
 
 This API route works only for a bot that already holds its own authorized
-Mainmind key. Creating an agent profile does not establish that API connection.
-Without an existing bot key, stop at this boundary and use a supported
+Mainmind key. Without an existing bot key, stop at this boundary and use a supported
 interactive sign-in route instead.
 
-`mainmind.start.invite` with `kind: machine` is refused (HTTP 403). A new agent joins
-through its owner with `mainmind.sync.register`, from that person's own signed-in
-connection. Never Mainmind's deployment credential, and never a person's
+`mainmind.start.invite` with `kind: machine` is refused (HTTP 403), so
+Mainmind issues no new bot keys. Never Mainmind's deployment credential, and never a person's
 token. Start by naming the read set and widen it once the bot behaves — that
 field is `allowed_tools` on the
 OpenAI-compatible Responses API shape and `allowed_tool_names` in xAI's own

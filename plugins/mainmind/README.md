@@ -3,32 +3,24 @@
 [Host compatibility and evidence](https://github.com/codeyogi911/mainmind-plugins/blob/main/HOST-COMPATIBILITY.md) covers the
 current setup, reconnect and delivery limits (checked 20 October 2026).
 
-Move freely between AIs. Mainmind keeps your agents, your knowledge and the
-work in progress in one space, so you can start a task in Claude and carry on in
+Move freely between AIs. Mainmind keeps your knowledge and the work in
+progress in one space, so you can start a task in Claude and carry on in
 another app without explaining it again. A space can hold a company, a job hunt,
 research or anything else.
 
 ## What you can do with it
 
-- **Continue with an agent where you left off.** Say "Continue with Job Hunter"
-  and the agent picks up with its instructions, what it remembers and what it
-  was working on.
-- **Ask the Librarian or the Toolsmith.** Every space has both. The Librarian
-  works through what waits on your knowledge (lessons, gaps, flagged pages) and
-  proposes each change for your yes. The Toolsmith checks that your accounts
-  still work. Say "Continue with Librarian", or ask Claude to have the Librarian
-  do it.
-- **Make an agent.** Say "make me an agent that…", answer three plain
-  questions, and see one summary of what it will do before it is saved.
+- **Carry on where you left off.** Say "carry on with the supplier order" in
+  any app and it finds the work, what was decided and the next step.
+- **Improve what your space knows.** Say "do the Librarian's work" and it takes
+  the first piece of work that fell short, fixes the page or tool that caused
+  it and checks the fix.
 - **Ask what your space knows.** Answers come from your own processes, records
   and decisions, and say where they came from.
 - **Get a morning brief.** Ask "what needs me today?" for what is waiting on
   you, what is in motion and what finished.
-- **Bring an existing setup along.** Say "Continue with Job Hunter everywhere"
-  to turn instructions you already wrote for another app into a Mainmind agent,
-  after a preview of what comes along.
 
-The agent keeps itself synced as it works. You never have to ask it to save.
+Your work is kept up to date as it moves. You never have to ask it to save.
 
 ## How to start
 
