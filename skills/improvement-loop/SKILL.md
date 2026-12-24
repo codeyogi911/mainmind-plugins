@@ -1,6 +1,6 @@
 ---
 name: improvement-loop
-description: The one way a Mainmind space gets better at its own work, through what it knows, the tools it uses and how it decides. Use before writing or changing a page or skill, building or fixing a tool, or asking the owner to choose, and when work missed, took too long or was done twice.
+description: How a space gets better at its own work. Use before writing or changing a page or skill, building or fixing a tool, or saving what the owner decided, and when a finished job missed.
 ---
 
 # Improve the space
