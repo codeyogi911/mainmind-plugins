@@ -17,7 +17,7 @@ creating or taking over an identity.
 2. In `execute`, call `mainmind.sync.context({query: "short keywords"})`.
    Check the search scope and `more`. Read a match with
    `mainmind.sync.context({id: match.source})`. Check the latest note,
-   next step, holder and outstanding questions before repeating any action.
+   next step, holder and wait before repeating any action.
    An app name records which app touched the task. It does not prove anyone
    is working on it now. Check current work and coordinate with the holder.
 3. List channels with `mainmind.sync.channel({})`. Open the matching channel
@@ -58,9 +58,9 @@ To reopen a finished task deliberately, include its latest revision,
   `expected_revision` and the fields changing: `waiting_on`, `look_again`,
   `next` and optionally `note`. Omitted fields stay; null clears a field.
   Send plan edits in their own batch.
-  Check current rules and earlier answers before asking in the AI app.
-  Keep assignments on the task. Follow `mainmind://docs/decisions` for
-  actual rulings. A task can wait on a person without a card.
+  Before asking the person, read the page for the work, with its Decisions.
+  Ask in this app, never in Mainmind. When their answer should guide later
+  work, save it as `mainmind://docs/decisions` says.
 - For a full update, read the current task and resend the fields to keep.
   Include the intended status (`review` for pending review), the next step
   and any wait still in force. Omitting status resets it to `todo`.
