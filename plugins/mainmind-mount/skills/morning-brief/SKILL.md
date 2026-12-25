@@ -27,8 +27,10 @@ Three short sections, in this order, plain words:
 
 - **Needs you**: each item one line: the decision or blocker, who is waiting,
   the money figure if there is one. Ask each as a question they can answer
-  here in a word, not as a link to open. When they answer, record it with
-  `mainmind.decide.record`, in their exact words.
+  here in a word, not as a link to open, and act on the answer. Record it
+  with `mainmind.decide.record` only when it should guide later work: on the
+  page agents read for that work, in their exact words. A yes to one job is
+  not recorded.
   If nothing needs the reader, say exactly that in one sentence.
 - **In motion**: open runs: who, what, current step. Flag stalled ones.
 - **Landed**: recently finished runs and saved work worth knowing, with
