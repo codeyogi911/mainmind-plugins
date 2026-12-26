@@ -4,7 +4,7 @@
 current setup, reconnect and delivery limits (checked 20 October 2026).
 
 Move freely between AIs. Mainmind keeps your knowledge and the work in
-progress in one space, so you can start a task in Claude or Codex and
+progress in one space, so you can start work in Claude or Codex and
 carry on through another supported Mainmind connection.
 
 This folder targets Cursor and clients implementing Agent Plugins 1.0.0.

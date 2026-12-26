@@ -93,10 +93,10 @@ When this Build session has permitted shell, filesystem and Git tools, it
 can use a checkout. Inspect the actual tools; the connection alone cannot
 establish those local capabilities. See the repository README for why.
 
-Work is kept here with no one asking: the `sync` skill keeps
-the task current as the work moves and before the person switches apps,
-silently unless something could not be saved. Saying "sync" saves right away. In
-any other app, the person asks to carry on and the same task is found. Grok gets the skills only; the hooks are
+Goals are kept here with no one asking: the `sync` skill writes
+what changed for a goal and what came of it, and leaves a note before the person
+switches apps, silently unless something could not be saved. Saying "sync" saves right away. In
+any other app, the person asks to carry on and the goal and the note are found. Grok gets the skills only; the hooks are
 Claude Code's.
 
 ## A bot you build on the xAI API
