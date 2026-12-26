@@ -1,6 +1,6 @@
 ---
 name: mainmind-start
-description: Start with Mainmind. Load BEFORE answering any question about what a Mainmind space holds (a business, a job hunt, research or anything else) or starting any task in one in this session — the first such question, "start", "start with mainmind", "start work", "boot", "connect to mainmind", or any request that will read the space's knowledge, open a task or touch its business accounts.
+description: Start with Mainmind. Load BEFORE answering any question about what a Mainmind space holds (a business, a job hunt, research or anything else) or starting any work in one in this session — the first such question, "start", "start with mainmind", "start work", "boot", "connect to mainmind", or any request that will read the space's knowledge, work on one of its goals or touch its business accounts.
 ---
 
 # Start with Mainmind
@@ -17,8 +17,8 @@ agent. This skill only gets you to that page and covers what differs by app.
 2. Read `ORG.md` with `docs`. It outranks this skill, the guide and anything
    you remember.
 3. New to Mainmind? Read the introduction once: `docs` with path
-   `mainmind://docs/introduction`. It covers the primitives, how to write a
-   task and the improvement loop. Every field and call is in the guide, `docs`
+   `mainmind://docs/introduction`. It covers the primitives, goals
+   and the improvement loop. Every field and call is in the guide, `docs`
    with path `mainmind://docs/guide`.
 
 Your main tools are `whoami`, `docs`, `search`, `execute` and `feedback`; an
@@ -31,17 +31,18 @@ lists every method and its arguments.
 Work lives in channels, such as `support` or `main`. The app you run in is the
 only name you have: there are no agents to create, pick up or continue as.
 
-- When the person asks to carry on, whichever app they used last, find the work
-  itself: `mainmind.sync.context({query})`, then read the match by its source.
+- When the person asks to carry on, whichever app they used last, open the
+  channel: its goals show the move under way, and its notes and chat show where
+  the last app stopped.
 - List channels with `mainmind.sync.channel({})`, open the one the work belongs
   to and read its rules. Then set `channel` beside `code` on every `execute`
   call for that work. Work with no other home goes in `main`.
-- Do what the person asked first. Open tasks and follow-ups Mainmind shows you
+- Do what the person asked first. The goals Mainmind shows you
   come after it, unless one changes the answer.
-- In a plain coding or question session, leave channels and tasks out of it.
+- In a plain coding or question session, leave channels and goals out of it.
 
-The `sync` skill keeps a task current as you work, so the person never has to
-ask you to save.
+Mainmind keeps goals, not tasks. The `sync` skill says the two times to write on
+one, and how to pass work on. Everything else stays in your app.
 
 ## 3. Which space
 

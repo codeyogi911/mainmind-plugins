@@ -8,14 +8,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Tools, methods and pages Mainmind removed. A call to one only gets a sentence back saying what
 // to use instead, so a skill that still names one sends the agent the long way
 // round. Matched in backticks. note, why and agent_home are left out: sync
-// still takes a task's note and answers with agent_home, and "why" names a section.
+// still answers with agent_home, and "why" names a section.
 const RETIRED_TOOLS = [
   "agent_session",
   "find_process", "read_node", "list_nodes", "explain_node", "page_history", "what_changed", "what_points_here",
   "keep_page", "deposit_record", "deposit_gap", "deposit_work_note", "deposit_lesson",
   "list_notes", "retract_note", "harvest_notes", "under_strain", "space_health",
   "register_agent", "adopt_agent", "sync.register", "sync.adopt", "AUTHORITY.md",
-  "move_files_to_storage", "save_source_file", "source_file_status",
+  "sync.context", "take_off", "move_files_to_storage", "save_source_file", "source_file_status",
 ];
 const retired = new RegExp("`(?:mainmind\\.)?(" + RETIRED_TOOLS.map((name) => name.replaceAll(".", "\\.")).join("|") + ")`", "g");
 function retiredNames(text, path) {

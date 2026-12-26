@@ -4,7 +4,7 @@
 current setup, reconnect and delivery limits (checked 20 October 2026).
 
 Move freely between AIs. Mainmind keeps your knowledge and the work in
-progress in one space, so you can start a task in Claude and carry on in
+progress in one space, so you can start work in Claude and carry on in
 another app without explaining it again. A space can hold a company, a job hunt,
 research or anything else.
 

@@ -48,8 +48,8 @@ Six skills, in `skills/`:
 - **`mainmind-start`**: how to begin through the Mainmind connection. Check who
   and where you are, read the space's own rules, work in the right channel, and
   use a checkout when this session can.
-- **`sync`**: keep a task current so someone can continue it in another app.
-  Nobody has to ask for this one.
+- **`sync`**: write what changed for a goal and what came of it, and pass work
+  on to another app or channel.
 - **`morning-brief`**: a start-of-day digest built from reads: what needs you,
   what is in motion, what landed.
 - **`improvement-loop`**: how a space gets better at its own work. A short

@@ -16,7 +16,7 @@ This is a bounded connection check. It ends with the result and one next step.
    records or diagnostic metadata. Do not infer missing labels or claim that
    a successful identity check proves every tool is available.
 3. Offer one next step: “Ask what’s in your space, or ask me to carry on
-   with earlier work.” If the person already requested a task, continue that task using
+   with earlier work.” If the person already asked for something, continue with that using
    the appropriate existing Mainmind skill instead of repeating this offer.
 
 If the host explicitly reports that the connection is missing, say “Mainmind
@@ -35,5 +35,5 @@ do not claim an empty space, successful setup or knowledge from memory.
 Use the host's normal sign-in flow. Never ask for passwords, tokens, codes or
 new permissions in chat. Setup does not create a space or a channel,
 start work, clone a repository, change settings
-or subscribe to events. Existing task workflows handle any later action within
+or subscribe to events. The other skills handle any later action within
 the person's request and the server's authorization.

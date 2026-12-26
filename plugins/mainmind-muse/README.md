@@ -51,10 +51,10 @@ plainly that it is working only through the Mainmind connection, so nobody reads
 one. In particular the space's own command-line tools, under `tools/`,
 are invisible from here — not absent.
 
-Work is kept here with no one asking: the `sync` skill keeps
-the task current as the work moves and before the person switches apps,
-silently unless something could not be saved. Saying "sync" saves right away. In
-any other app, the person asks to carry on and the same task is found. These are portable skill files; their activation in Muse remains unverified.
+Goals are kept here with no one asking: the `sync` skill writes
+what changed for a goal and what came of it, and leaves a note before the person
+switches apps, silently unless something could not be saved. Saying "sync" saves right away. In
+any other app, the person asks to carry on and the goal and the note are found. These are portable skill files; their activation in Muse remains unverified.
 The hooks belong to Claude Code.
 
 ## Getting listed
