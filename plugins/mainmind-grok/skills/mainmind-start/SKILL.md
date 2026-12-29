@@ -41,8 +41,8 @@ only name you have: there are no agents to create, pick up or continue as.
   come after it, unless one changes the answer.
 - In a plain coding or question session, leave channels and goals out of it.
 
-Mainmind keeps goals, not tasks. The `sync` skill says the two times to write on
-one, and how to pass work on. Everything else stays in your app.
+Mainmind keeps goals, not tasks. The `sync` skill says what to write on one,
+and how to pass work on. Everything else stays in your app.
 
 ## 3. Which space
 
