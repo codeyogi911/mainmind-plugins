@@ -12,7 +12,7 @@ right: fix the file. Never add a rule about how to work, or a second guide.
 
 | To change | Edit | Never edit |
 |---|---|---|
-| A shared skill | The one in `product-skills/` in mainmind first, then `skills/<name>/SKILL.md` to say the same. `improvement-loop` only points to the guide Mainmind serves | The copies in `.agents/skills/` and `plugins/*/skills/` |
+| A shared skill | The one in `product-skills/` in mainmind, then run `npm run sync -- --from ../mainmind` here. `improvement-loop` only points to the guide Mainmind serves | The copies in `.agents/skills/` and `plugins/*/skills/` |
 | The setup skill and labels only OpenAI's apps need | `tools/openai-skills/` | The copies in `plugins/mainmind-codex/` |
 | How one app loads the package | `plugins/<app>/`: its manifest, its server file, its README | |
 | Which apps are tested, and what is not proven | [HOST-COMPATIBILITY.md](HOST-COMPATIBILITY.md), with the date checked | A claim that an app works without a run that showed it |
@@ -30,8 +30,6 @@ right: fix the file. Never add a rule about how to work, or a second guide.
 ## How a change goes
 
 1. `npm ci --ignore-scripts`, edit the source, then `npm run sync`.
-   The skills are written in the mainmind repository, in `product-skills/`: change
-   them there, then run `npm run sync -- --from ../mainmind`.
 2. If a package changed, raise the version in `package.json` and in every
    manifest that carries one; installed apps update only on a new version.
 3. `npm run check`. It fails on an edited copy, a manifest no app reads, and a
