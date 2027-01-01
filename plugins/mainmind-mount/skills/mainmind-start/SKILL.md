@@ -1,6 +1,6 @@
 ---
 name: mainmind-start
-description: Start with Mainmind. Load BEFORE answering any question about what a Mainmind space holds (a business, a job hunt, research or anything else) or starting any work in one in this session — the first such question, "start", "start with mainmind", "start work", "boot", "connect to mainmind", or any request that will read the space's knowledge, work on one of its goals or touch its business accounts.
+description: Start with Mainmind. Load BEFORE answering any question about what a Mainmind space holds (a business, a job hunt, research or anything else) or starting any work in one in this session — the first such question, "start", "start with mainmind", "start work", "boot", "connect to mainmind", or any request that will read the space's knowledge, move a goal or touch its business accounts.
 ---
 
 # Start with Mainmind
@@ -16,33 +16,22 @@ agent. This skill only gets you to that page and covers what differs by app.
    about the space from memory.
 2. Read `ORG.md` with `docs`. It outranks this skill, the guide and anything
    you remember.
-3. New to Mainmind? Read the introduction once: `docs` with path
-   `mainmind://docs/introduction`. It covers the primitives, goals
-   and the improvement loop. Every field and call is in the guide, `docs`
-   with path `mainmind://docs/guide`.
+3. New to Mainmind? Read `mainmind://docs/guide#start` with `docs`: five steps
+   that every job goes through, from finding the skill to putting each thing in
+   its one place. `mainmind://docs/introduction` says what Mainmind holds.
 
 Your main tools are `whoami`, `docs`, `search`, `execute` and `feedback`; an
 owner's connection may list more. Everything else is a method you run in
 `execute`, such as `async () => await mainmind.sync.sync({ ... })`. `search`
 lists every method and its arguments.
 
-## 2. Work in a channel
+## 2. Carry on where an app left off
 
-Work lives in channels, such as `support` or `main`. The app you run in is the
-only name you have: there are no agents to create, pick up or continue as.
-
-- When the person asks to carry on, whichever app they used last, open the
-  channel: its goals show the move under way, and its notes and chat show where
-  the last app stopped.
-- List channels with `mainmind.sync.channel({})`, open the one the work belongs
-  to and read its rules. Then set `channel` beside `code` on every `execute`
-  call for that work. Work with no other home goes in `main`.
-- Do what the person asked first. The goals Mainmind shows you
-  come after it, unless one changes the answer.
-- In a plain coding or question session, leave channels and goals out of it.
-
-Mainmind keeps goals, not tasks. The `sync` skill says what to write on one,
-and how to pass work on. Everything else stays in your app.
+The app you run in is the only name you have: there are no agents to create,
+pick up or continue as. When the person asks to carry on, whichever app they
+used last, open the work's channel and read its goals and notes. They say where
+the work stands. In a plain coding or question session, leave channels and
+goals out of it.
 
 ## 3. Which space
 
@@ -69,12 +58,10 @@ filesystem or Git access from an app's name.
   under `tools/` there.
 
 A clone and the space's computer are for the owner and the owner's agents.
-Anyone else reads with `docs` and sends a change to Librarian, as the guide
-says.
+Other readers follow the same improvement guide within their grants.
 
-A clone is a working copy, not permission. The process you follow and your
-channel's rules decide what you may do; a write Mainmind's rules hold waits
-for the owner's yes.
+A clone is a working copy, not permission: the space's `POLICY.md` still says
+what the owner approves.
 
 ## 5. When the connection breaks
 
