@@ -13,7 +13,7 @@ carry on. The work, the rules and what your space knows are already there.
 |---|---|
 | **Claude Code** | `/plugin marketplace add codeyogi911/mainmind-plugins`, then `/plugin install mainmind@mainmind` |
 | **Codex** | `codex plugin marketplace add codeyogi911/mainmind-plugins`, then `codex plugin add mainmind@mainmind`. To update: `codex plugin marketplace upgrade mainmind`, then add it again. [More](plugins/mainmind-codex/README.md) |
-| **ChatGPT** | Add `https://mainmind.app/mcp` as a connector. The packaged version is not in OpenAI's directory yet |
+| **ChatGPT** | In [Plugins](https://chatgpt.com/plugins), choose **+ → Add custom MCP server** and give it `https://mainmind.app/mcp`. The packaged version is not in OpenAI's directory yet |
 | **Cursor** | For a team, an admin opens **Dashboard → Plugins & MCPs → Add Marketplace → Import from Repo** and gives this repository's address. On your own, copy `plugins/mainmind-mount` to `~/.cursor/plugins/local/mainmind` and restart Cursor |
 | **Grok** | Grok Build takes the plugin; Grok on the web takes a connector. [Both setups](plugins/mainmind-grok/README.md) |
 | **Muse** | A connector. [What is known so far](plugins/mainmind-muse/README.md) |
