@@ -30,6 +30,8 @@ right: fix the file. Never add a rule about how to work, or a second guide.
 ## How a change goes
 
 1. `npm ci --ignore-scripts`, edit the source, then `npm run sync`.
+   The skills are written in the mainmind repository, in `product-skills/`: change
+   them there, then run `npm run sync -- --from ../mainmind`.
 2. If a package changed, raise the version in `package.json` and in every
    manifest that carries one; installed apps update only on a new version.
 3. `npm run check`. It fails on an edited copy, a manifest no app reads, and a

@@ -39,7 +39,7 @@ using the account. Values are never read back.
 ## Replace a login, or a Zoho Expense login
 
 Replacing a saved login, and saving a Zoho Expense login, are done in the
-Mainmind app's Accounts screen. Tell the person that in one line; no tool
+Mainmind app's Tools screen. Tell the person that in one line; no tool
 here does it.
 
 ## Retry a saved sign-in

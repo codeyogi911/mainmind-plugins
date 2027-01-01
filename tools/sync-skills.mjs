@@ -44,6 +44,22 @@ function walk(dir, base = dir, out = []) {
   return out;
 }
 
+// The skills themselves are written in the mainmind repository, in
+// `product-skills/`. `npm run sync -- --from ../mainmind` takes them from there
+// first, so the two never say different things. The improvement loop is that
+// repository's whole guide; here its page only points to it.
+const from = process.argv[process.argv.indexOf("--from") + 1];
+if (process.argv.includes("--from")) {
+  const product = join(from, "product-skills");
+  for (const entry of readdirSync(product, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name === "improvement-loop") continue;
+    for (const file of walk(join(product, entry.name))) {
+      mkdirSync(dirname(join(root, SOURCE, entry.name, file)), { recursive: true });
+      writeFileSync(join(root, SOURCE, entry.name, file), readFileSync(join(product, entry.name, file)));
+    }
+  }
+}
+
 const sourceDir = join(root, SOURCE);
 if (!existsSync(sourceDir)) {
   console.error(`${SOURCE}/ does not exist; there is nothing to sync.`);

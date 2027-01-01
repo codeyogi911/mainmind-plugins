@@ -91,7 +91,7 @@ Cursor on this host, look for the entry you have before adding a second one.
 This is the surface where the skills in [`skills/`](./skills) earn their place:
 When this Build session has permitted shell, filesystem and Git tools, it
 can use a checkout. Inspect the actual tools; the connection alone cannot
-establish those local capabilities. See the repository README for why.
+establish those local capabilities.
 
 Goals are kept here with no one asking: the `sync` skill writes
 what changed for a goal and what came of it, and leaves a note before the person
