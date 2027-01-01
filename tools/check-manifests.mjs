@@ -207,7 +207,7 @@ for (const invented of [
   "plugins/mainmind-muse/mcp.json",
 ]) {
   if (existsSync(join(root, invented))) {
-    fail(`${invented} exists: no client reads that path — see the Layout section of README.md`);
+    fail(`${invented} exists: no client reads that path — see the table of apps in AGENTS.md`);
   }
 }
 
@@ -345,7 +345,7 @@ for (const path of peopleRead) {
 }
 
 // Listing descriptions are what a person reads before installing. They speak
-// the person's words (EXPERIENCE.md at the Mainmind repository root), never
+// the person's words (DESIGN.md at the Mainmind repository root), never
 // the plumbing.
 const PLUMBING = /\b(commits?|git|checkouts?|projections?|ledgers?|boot|OAuth|mount(ed|s)?|harness(es)?)\b/i;
 for (const [label, description] of [
